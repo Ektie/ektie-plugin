@@ -45,7 +45,7 @@ Read this file first. Then open the reference for the area you are working in:
 | Post on social | `create_social_post`, `schedule_social_post`. A public image URL goes through `upload_media`. A local file goes through `prepare_media_upload`, a raw PUT, then `complete_media_upload` |
 | Run ads | `ad_options`, `search_*_targeting`, `create_ad_campaign`, `attach_ad_creative`, `launch_ad_campaign`, live `update_*` / `set_ad_status` tools |
 | Ad images, videos | A local file: `prepare_media_upload`, PUT, `complete_media_upload`, then `attach_ad_creative`. A new still: `create_studio_project` (`ad_image`), then `attach_ad_creative` with `studio_stills`. Do not base64 the file into a tool call |
-| Company facts and brand | `ai_context`, `brand_kit` |
+| Company facts and brand | Read with `get_ai_context`, `get_brand_kit`. Overwrite with `ai_context`, `brand_kit` |
 
 If the tool you need is not in your tool list, the human's Ektie role or plan does not allow it. Say so; do not try to reach the same result another way.
 

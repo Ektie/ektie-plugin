@@ -32,7 +32,7 @@
 - One idea per post. Short paragraphs, plain words, a concrete example or proof.
 - End with a question or a clear next step, not a hard sell.
 - 3 to 5 relevant hashtags at most. No links to pages you have not confirmed exist.
-- Match the brand voice: read `brand_kit` and `ai_context` first.
+- Match the brand voice: read `get_brand_kit` and `get_ai_context` first. Overwrite them with `brand_kit` and `ai_context`.
 
 ## Forms
 
