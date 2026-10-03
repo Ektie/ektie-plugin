@@ -33,7 +33,7 @@
 - One idea per post. Short paragraphs, plain words, a concrete example or proof.
 - End with a question or a clear next step, not a hard sell.
 - 3 to 5 relevant hashtags at most. No links to pages you have not confirmed exist.
-- Match the brand voice: read `get_brand_kit` and `get_ai_context` first. Overwrite them with `brand_kit` and `ai_context`.
+- Match the brand voice: read `get_brand_kit` and `get_ai_context` first. The logo to place is `logo_files[].url` (PNG, JPEG, or WebP). Download that URL. Do not redraw the wordmark, and do not ask the human to upload a logo when `logo_files` is present. Overwrite the kit with `brand_kit` and `ai_context`.
 
 ## Forms
 

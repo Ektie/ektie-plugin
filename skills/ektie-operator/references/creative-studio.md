@@ -10,7 +10,7 @@ Creative Studio produces short videos (Reels, UGC, video ads) and paid ad stills
 - `format_key`: for example `ad_image` (paid stills), `video_ad_campaign`, `ugc_video`. Organic feed images and carousels are not Studio projects: make them with `generate_still` and post them with `create_social_post`.
 - `run_mode`: `auto` runs every stage; `guided` stops at each gate for the human.
 - One project per distinct visual theme. An `ad_image` project produces several variants of one theme.
-- Read `get_brand_kit` first so colours, fonts and voice match. Overwrite the kit with `brand_kit`.
+- Read `get_brand_kit` first so colours, fonts and voice match. The logo file is `logo_files[].url`. Do not redraw it. Overwrite the kit with `brand_kit`.
 
 ## Follow progress
 
