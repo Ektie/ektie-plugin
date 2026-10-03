@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Local images and PDFs use `prepare_media_upload`, a raw PUT, and `complete_media_upload`. `upload_media` is for a public URL, or an icon under 100 KB. Do not base64 an ad creative into the tool call.
+
 ## 2.0.0
 
 - MCP server now exposes direct tools (CRM, research and fit, email, sequences, forms, social posts, Google / Meta / Reddit ads, Creative Studio) instead of worker tools; results come back in full, with no job polling except Creative Studio.
