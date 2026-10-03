@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Local images and PDFs use `prepare_media_upload`, a raw PUT, and `complete_media_upload`. `upload_media` is for a public URL, or an icon under 100 KB. Do not base64 an ad creative into the tool call.
+- An image already in the chat goes to `upload_media` as `file` or `files`. ChatGPT fills `download_url` and `file_id`. Do not pass a `/mnt/data` path.
 
 ## 2.0.0
 

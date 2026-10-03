@@ -36,5 +36,5 @@ At a gate:
 ## Use the output
 
 - Ad stills and exports attach to ad drafts with `attach_ad_creative` (`studio_stills`, `studio_exports`).
-- A file the human already has is not a Studio project. `prepare_media_upload`, PUT the raw bytes, `complete_media_upload`, then `attach_ad_creative` with that `media_id`. Do not base64 it into `upload_media`.
+- A file the human already has is not a Studio project. If it is already in the chat, `upload_media` with `file` or `files`, then `attach_ad_creative` with that `media_id`. If the host can PUT the bytes, `prepare_media_upload`, PUT the raw bytes, `complete_media_upload`, then `attach_ad_creative`. Do not base64 it and do not pass a `/mnt/data` path.
 - `generate_still` makes a standalone library image for posts, carousel slides or ads (`aspect_ratio` required unless the project already has one); fetch its URL with `get_project_asset`.

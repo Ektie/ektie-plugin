@@ -3,7 +3,8 @@
 ## Media
 
 - `upload_media` stores a public `https` URL (or an icon under 100 KB as a `data:` URL). It returns `media_id` and a public `url`.
-- A local file uses `prepare_media_upload` (`content_type`, exact `size`), then a raw PUT of the bytes to `upload_url` with the returned headers and no Authorization header, then `complete_media_upload`. Do not base64 an ad creative into `upload_media`.
+- An image already in the chat is `upload_media` with `file` (one) or `files` (up to 10). Pass the file itself. ChatGPT fills `download_url` and `file_id` because the tool lists those fields in `openai/fileParams`. Do not pass a `/mnt/data` path, and do not base64 the image.
+- A local file the host can PUT uses `prepare_media_upload` (`content_type`, exact `size`), then a raw PUT of the bytes to `upload_url` with the returned headers and no Authorization header, then `complete_media_upload`.
 - Internal or private addresses are refused. JPEG, PNG, GIF, WebP, and PDF only.
 
 ## Social posts
