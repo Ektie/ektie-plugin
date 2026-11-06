@@ -1,5 +1,11 @@
 # Ads: Google, Meta and Reddit
 
+## First: can you change ads here?
+
+Look at your tool list. If `create_ad_campaign`, `update_ad_budget` and `set_ad_status` are not in it (ChatGPT never gets them), you can only read: use [Reading performance](#reading-performance) and nothing else. Do not draft a campaign, set a budget, change bids, pause or resume a campaign, or upload an audience. If the human wants that, they do it in Ektie. A missing tool is final: do not reach the same result another way, and do not recommend a budget or status change for the human to apply from this connection. The lookup tools (`ad_options`, `search_*_targeting`, `keyword_ideas`, `list_ad_audiences`, `estimate_ad_reach`) then only answer questions.
+
+When those tools are there, the rest of this page applies.
+
 Ad platforms only accept their own ids and enum values. A draft with made-up targeting would not show in the Ads builder and would not launch, so Ektie rejects it. Look values up first, every time.
 
 ## The flow
@@ -13,7 +19,7 @@ Ad platforms only accept their own ids and enum values. A draft with made-up tar
 3. **Size check (Meta):** `estimate_ad_reach` before building the ad set.
 4. **Draft:** `create_ad_campaign` (nothing is spent). The result lists what is still missing before launch. Fix with `update_ad_campaign` and `attach_ad_creative`.
 5. **Launch:** show the human platform, budget, audience and ads; on a yes, `launch_ad_campaign` with `confirm: true`. Campaigns are created **paused**.
-6. **Go live:** only when the human says so, `set_ad_status` with `status: enabled` (this starts spend).
+6. **Go live:** only when the human says so, `set_ad_status` with `status: enabled` and `confirm: true` (this starts spend).
 
 If a value is rejected, the result includes `unresolved` with real `candidates`. Use one of them.
 
@@ -38,12 +44,14 @@ If a value is rejected, the result includes `unresolved` with real `candidates`.
 | New ad group / ad set | `add_ad_group` |
 | Copy a Meta campaign or ad set (paused) | `duplicate_ad_campaign` |
 
-- Budget, enable and remove changes affect real spend: confirm every one with the human.
+- **Spend going up needs `confirm: true`.** `update_ad_budget` asks for it when the new daily budget is higher than the current one, and when Ektie does not know the current budget. `set_ad_status` asks for it to enable, on every platform. Without it the tool returns `confirmation_required`: show the human the campaign and the new budget or status, and call again with `confirm: true` only after they say yes in this conversation. Lowering a budget, pausing and removing do not ask.
+- Removing cannot be undone: confirm it with the human even though the tool does not ask.
 - Reddit ads cannot be edited after creation except name and click URL; create a new ad instead. Reddit campaigns cannot be removed here; pause them.
 
 ## Reading performance
 
-- `list_ad_campaigns` for ids, status and lifetime totals.
-- `ad_performance` for spend, clicks, CTR, conversions and cost per result by campaign or ad group / ad set over a date range.
+- `list_ad_campaigns` for ids, platform, status and stored totals.
+- `ad_performance` for spend, clicks, CTR, conversions and cost per result by campaign or ad group / ad set over a date range. Its `totals` and top-level `converted` add up every row: asked which campaign is best or worst, name that campaign with its own row's figure, never a platform total or average. A row with no conversions has no cost per result, which does not make it the cheapest.
+- `sync_openai_ads_reporting` refreshes stored OpenAI Ads metrics. It does not publish, pause or change a campaign.
 - `ads_gaql_query` (Google, read-only) for search terms, assets and auction insights that `ad_performance` does not cover.
-- Judge on enough data: a few days and a few hundred clicks before calling a winner. Recommend one change at a time.
+- Report the numbers the tool returned. Judge on enough data: a few days and a few hundred clicks before calling a winner. Recommend one change at a time.
