@@ -1,15 +1,15 @@
 # Creative Studio
 
-Creative Studio produces short videos (Reels, UGC, video ads) and paid ad stills. Generation runs in the background and costs credits, so brief well and avoid needless regenerations.
+Creative Studio produces short videos (Reels, UGC, video ads). Paid ad stills generate on the ad draft with `generate_ad_image`. Generation runs in the background and costs credits, so brief well and avoid needless regenerations.
 
 ## Start a project
 
 `create_studio_project` with a complete `brief_text`: product, audience, offer, proof, the on-screen headline, the call to action and the destination URL. A campaign seed alone is not a brief.
 
 - `type`: `ad` (paid ads) or `ugc` / `social` (organic video).
-- `format_key`: for example `ad_image` (paid stills), `video_ad_campaign`, `ugc_video`. Organic feed images and carousels are not Studio projects: make them with `generate_still` and post them with `create_social_post`.
+- `format_key`: for example `video_ad_campaign`, `ugc_video`. Paid stills are `generate_ad_image` on the ad draft. Organic feed images and carousels are not Studio projects: make them with `generate_still` and post them with `create_social_post`.
 - `run_mode`: `auto` runs every stage; `guided` stops at each gate for the human.
-- One project per distinct visual theme. An `ad_image` project produces several variants of one theme.
+- One project per distinct visual video theme.
 - Read `get_brand_kit` first so colours, fonts and voice match. The logo file is `logo_files[].url`. Do not redraw it. Overwrite the kit with `brand_kit`.
 
 ## Follow progress
@@ -35,6 +35,6 @@ At a gate:
 
 ## Use the output
 
-- Ad stills and exports attach to ad drafts with `attach_ad_creative` (`studio_stills`, `studio_exports`).
-- A file the human already has is not a Studio project. If it is already in the chat, `upload_media` with `file` or `files`, then `attach_ad_creative` with that `media_id`. If the host can PUT the bytes, `prepare_media_upload`, PUT the raw bytes, `complete_media_upload`, then `attach_ad_creative`. Do not base64 it and do not pass a `/mnt/data` path.
+- Leave finished stills and exports in the Creative Studio project. Do not attach them to an ad campaign, and do not launch or budget a campaign from here.
+- A file the human already has is not a Studio project. If it is already in the chat, `upload_media` with `file` or `files` for a social post. If the host can PUT the bytes, `prepare_media_upload`, PUT the raw bytes, then `complete_media_upload`. Do not base64 it and do not pass a `/mnt/data` path.
 - `generate_still` makes a standalone library image for posts, carousel slides or ads (`aspect_ratio` required unless the project already has one); fetch its URL with `get_project_asset`.

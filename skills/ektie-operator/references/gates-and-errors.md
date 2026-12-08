@@ -48,12 +48,12 @@ Batch tools (`create_records`, `enroll_in_sequence`) return successes and per-re
 | `sequence_motion_lock` | Recently left a sequence; eligible after `available_after`. |
 | `fatigue_cap` | Contacted too often recently. |
 | pending scheduled send / `duplicate_content` | An email is already queued or the same content was just sent. |
-| `timezone_mismatch`, `icp_mismatch`, `icp_unclassified` | Contact's region or ICP does not match the sequence. Pick another sequence or fix the fit. |
+| `missing_merge_fields` | The first email uses a field this contact has empty. Fill it in with `update_records`. |
 | `merge_tag_leak`, `placeholder_leak`, `subject_empty`, `body_too_short`, `tracking_reference` | Email content problem. Rewrite and resend. |
-| `invalid_timezone`, `duplicate_blocked`, `archived_not_gap`, `learning_patience`, `underperforming_fix_first`, `inventory_cap`, `create_cooldown`, `portfolio_unhealthy`, `icp_inactive` | Sequence creation rule. Usually: use the existing sequence, or wait. |
+| `archived_not_gap`, `inventory_cap`, `create_cooldown`, `portfolio_unhealthy`, `icp_inactive` | Sequence creation rule. Usually: use the existing sequence, or wait. |
+
+A contact's country and ICP never block enrollment. Each sequence sends in each contact's local hours, so one sequence covers every country.
 | `schedule_overlap` | Another post goes out on that platform within 30 minutes. Pick another time. |
-| `invalid_targeting` | Ad targeting value is not real. Use one of `details.unresolved[].candidates`. |
-| `already_launched`, `not_ready` | Ad draft state. `not_ready` lists what is missing. |
 
 ## Error codes
 
@@ -64,7 +64,5 @@ Batch tools (`create_records`, `enroll_in_sequence`) return successes and per-re
 | `not_found` | Re-look the id up (`search_records`, `list_*`). |
 | `forbidden` | The human's role cannot do this. Say so. |
 | `confirmation_required` | Ask the human, then call again with `confirm: true`. |
-| `integration_disconnected`, `integration_incomplete` | The mailbox, ad account or channel is not connected. The human connects it in Settings → Integrations. |
+| `integration_disconnected`, `integration_incomplete` | The mailbox or channel is not connected. The human connects it in Settings → Integrations. |
 | `plan_required` | Their Ektie plan does not include this. |
-| `not_live`, `not_a_draft` | Use the draft tools for drafts and the live tools for launched campaigns. |
-| `launch_failed` | The ad platform rejected the campaign; `details.errors` says why. Fix the draft and try again. |

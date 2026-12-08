@@ -7,15 +7,16 @@ Outreach follows the same rules the hired AI team works under. Expect checks, an
 1. `get_record` with `include: ["readiness", "emails", "sequences", "intelligence"]`.
 2. If research or enrichment is missing, do it (`complete_research`, `complete_enrichment`). Ektie will not do it for you on this path.
 3. Check the contact is not already in an active sequence (`sequences` in the record). A contact in a sequence gets that sequence's emails, not ad hoc ones.
-4. `list_email_accounts` to pick the sending inbox (default: the human's own).
+4. `list_email_accounts` to pick the inbox the email will go from (default: the human's own).
 
-## send_email
+## draft_email
 
-- Write the final subject and body with real values. The sender's signature is added automatically, so do not sign off with a name block.
-- Show the human the exact email and wait for a yes. Then send. Use `send_at` (ISO datetime) to schedule.
-- Blocking content issues come back as errors: empty subject, body too short, leftover merge tags or placeholders, tracking references. Rewrite and resend.
-- Warnings (for example another teammate owns the contact) do not block; tell the human.
-- `reply_email` answers an inbound email (`email_id` from `get_record include=emails`) from the inbox that received it.
+AI never sends email. `draft_email` saves the email as a draft in Ektie; the human reviews, edits and sends it from Inbox → Drafts.
+
+- Write the final subject and body with real values. The sender's signature is added when it is sent, so do not sign off with a name block.
+- New email: `record_id`, `subject`, `body`. Reply: `reply_to_email_id` (an inbound email from `get_record include=emails`) and `body`; the subject and thread follow the inbound email.
+- Blocking content issues come back as errors: empty subject, body too short, leftover merge tags or placeholders, tracking references. Rewrite and save again.
+- Tell the human the draft is waiting in their Inbox under Drafts. Never say it was sent.
 
 ### Writing emails that get replies
 
@@ -29,12 +30,12 @@ Outreach follows the same rules the hired AI team works under. Expect checks, an
 
 ### Create
 
-- `list_sequences` first. One sequence per ICP + type + region is allowed. If one exists, use it.
-- `create_sequence` needs `icp_profile_id` and a regional IANA `timezone` (for example `America/New_York`, `Europe/London`; not UTC). Contacts enroll only if their country is in that region.
+- `list_sequences` first. If one already carries the message for this ICP, use it.
+- `create_sequence` needs `icp_profile_id` (the product the steps pitch). One sequence serves every country: emails go out inside the send window in each contact's local time. `timezone` is optional, the fallback for contacts with no country (default UTC).
 - Name it after persona and purpose ("SaaS RevOps leaders, US outbound").
 - Steps: `email`, `manual_email`, `phone_call`, `action_item`, `mark_goal`, LinkedIn steps. `delay_days` is days after the previous step (0 for the first). Email steps may use `{{first_name}}`-style tags from the contact; A/B with `variants`.
 - A good outbound shape: 4 to 6 steps over about 3 weeks; each step adds a new angle or proof point, not "just bumping this".
-- Creation can be denied by portfolio rules (duplicate for this ICP and region, a sibling still learning or underperforming, too many sequences, a short cooldown between creations). The denial says what to do instead, usually "use the existing sequence".
+- Creation can be denied by portfolio rules (sequences that need fixing first, an archived sequence for this ICP to unarchive, too many sequences, a short cooldown between creations). The denial says what to do instead, usually "use the existing sequence".
 - Blocking step issues come back for you to fix; nothing is saved until they pass.
 
 ### Edit and activate

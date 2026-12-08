@@ -1,7 +1,7 @@
 {
   "name": "ektie",
   "version": "2.0.0",
-  "description": "Finding customers is the hard part. Ektie runs your go-to-market work in one place: CRM, email and sequences, forms, social posts, ads and Creative Studio, with an AI team you can hire. Connect your assistant to work in Ektie directly, with the same checks your team works under.",
+  "description": "Finding customers is the hard part. Ektie runs your go-to-market work in one place: CRM, email and sequences, forms, social posts, and Creative Studio, with an AI team you can hire. Connect your assistant to work in Ektie directly, with the same checks your team works under. You can read ad performance. This plugin cannot create a campaign or change ad spend.",
   "author": {
     "name": "Ektie",
     "url": "https://ektie.com"
@@ -12,8 +12,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Ektie",
-    "shortDescription": "Run your CRM, outreach and ads",
-    "longDescription": "Ektie is a CRM and go-to-market platform for B2B teams: contacts and companies, email and sequences, forms, social posts, Google, Meta and Reddit ads, and Creative Studio for ad images and short videos, with an AI team you can hire to keep working after you close the tab. This plugin connects Codex to your Ektie workspace so you can work in it directly: search and update records, research accounts and score ICP fit, write and send follow-ups, build and enroll sequences, publish social posts, and build, launch and tune ad campaigns. It follows your Ektie role permissions and the same checks your team works under, and anything that sends, spends or deletes asks you first.",
+    "shortDescription": "Run your CRM and outreach",
+    "longDescription": "Ektie is a CRM and go-to-market platform for B2B teams: contacts and companies, email and sequences, forms, social posts, and Creative Studio for images and short videos, with an AI team you can hire to keep working after you close the tab. This plugin connects to your Ektie workspace over MCP at https://app.ektie.io/mcp so you can work in it directly: search and update records, research accounts and score ICP fit, write and send follow-ups, build and enroll sequences, and publish social posts. You can read how existing ad campaigns are performing. It cannot create a campaign or change ad spend. It follows your Ektie role permissions and the same checks your team works under, and anything that sends or deletes asks you first.",
     "defaultPrompt": [
       "How many contacts have been contacted this month?",
       "Research this account, score its ICP fit and add it to the CRM.",

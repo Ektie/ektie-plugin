@@ -55,6 +55,7 @@ The same readiness rules as the hired AI team apply: a contact must be researche
 - `complete_enrichment`: details you found (`fields` by slug) and the `email` with how you know it:
   - `status: valid` needs a `source` plus an `evidence_url` where the address appears, or `source: user_provided` when the human gave it to you.
   - Otherwise use `status: unverified`. Sending to an unverified email needs the human's approval later.
+  - `status: found_public` (with the `evidence_url` of the public page) or `status: guessed` (built from the company's email format) record web evidence. Ektie never sends to these and leaves enrichment open, so `enrich_records` still has to confirm the address.
   - Never mark a guessed pattern (first.last@) as valid.
 - `get_record` with `include: ["readiness"]` shows what is still missing.
 

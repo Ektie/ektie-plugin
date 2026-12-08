@@ -3,7 +3,8 @@
 ## Unreleased
 
 - Ads: with no ad write tools (ChatGPT), read performance only. Otherwise raising a daily budget, or changing one Ektie does not know, and enabling anything need `confirm: true` after the human agrees. Asked which campaign is best, name it with its own figure, not a platform total.
-- Local images and PDFs use `prepare_media_upload`, a raw PUT, and `complete_media_upload`. `upload_media` is for a public URL, or an icon under 100 KB. Do not base64 an ad creative into the tool call.
+- ChatGPT connects to `https://app.ektie.io/mcp`. The plugin can read ad performance. It does not create a campaign or change ad spend.
+- Local images and PDFs use `prepare_media_upload`, a raw PUT, and `complete_media_upload`. `upload_media` is for a public URL, or an icon under 100 KB. Do not base64 a file into the tool call.
 - An image already in the chat goes to `upload_media` as `file` or `files`. ChatGPT fills `download_url` and `file_id`. Do not pass a `/mnt/data` path.
 - The brand logo is `get_brand_kit` → `logo_files[].url`. Download that image. Do not redraw the wordmark, and do not ask the human to upload a logo when `logo_files` is present.
 

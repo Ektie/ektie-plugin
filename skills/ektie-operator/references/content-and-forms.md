@@ -21,10 +21,10 @@
 | `text_image` | `image_url` |
 | `text_link` | `link` to the human's own site |
 | `text_image_link` | `image_url` and `link` |
-| `carousel` | 2 or more `carousel_images` in order; LinkedIn also needs `carousel_document_url` (a PDF of the slides) |
+| `carousel` | 2 or more `carousel_images` in order. LinkedIn PDF is assembled at publish time from those slides. |
 
 - Reddit channels: `text` or `text_link` only. Instagram: needs an image or a carousel.
-- Scheduling runs the same checks as approving in the app (length, hashtags, link, images) and refuses a second post on the same platform within 30 minutes (`schedule_overlap`): pick another time.
+- Scheduling runs the same checks as approving in the app (length, link, images) and refuses a second post on the same platform within 30 minutes (`schedule_overlap`): pick another time. Hashtag count is a writing target, not a schedule block.
 - `update_social_post` edits anything not yet published. Editing a scheduled post sends it back to Review; schedule it again.
 
 ### Writing posts people stop for
