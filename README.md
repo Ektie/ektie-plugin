@@ -56,7 +56,7 @@ This path installs skills only. Point the agent at `https://app.ektie.io/mcp` se
 ## Requirements
 
 - An Ektie workspace on a plan that includes MCP access
-- OAuth on `https://app.ektie.io/mcp` (recommended), or a workspace token from Settings → MCP access for clients that only support bearer tokens
+- OAuth sign-in on `https://app.ektie.io/mcp` (your client opens Ektie in the browser the first time it connects)
 - The tools you see follow your Ektie role's permissions, the same ones the app uses
 
 ## Features
@@ -114,22 +114,7 @@ Remote server: `https://app.ektie.io/mcp`. Your assistant does the thinking and 
 }
 ```
 
-Bearer-token fallback (Settings → MCP access):
-
-```json
-{
-  "mcpServers": {
-    "ektie": {
-      "url": "https://YOUR_WORKSPACE.ektie.com/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_TOKEN"
-      }
-    }
-  }
-}
-```
-
-Never commit tokens to this repository.
+Sign-in is OAuth: your client opens Ektie in the browser the first time it connects, so no token or key is stored in this plugin or on your machine. If your client cannot do OAuth, copy the ready-made config for it from Settings → MCP access in Ektie instead of putting a token in a file.
 
 ## Limitations
 
