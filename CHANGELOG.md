@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- Ads: with no ad write tools (ChatGPT), read performance only. Otherwise raising a daily budget, or changing one Ektie does not know, and enabling anything need `confirm: true` after the human agrees. Asked which campaign is best, name it with its own figure, not a platform total.
+- The Claude plugin connects to `https://app.ektie.io/mcp/plugin`, which leaves out Creative Studio and every ad write tool. Codex, Cursor and ChatGPT keep `https://app.ektie.io/mcp`.
+- The skill no longer covers Creative Studio, and ads are read only everywhere: list, report and look up, never create, launch, pause or change spend. Asked which campaign is best, name it with its own figure, not a platform total.
+- Prospecting: `search_people` finds candidates without storing them; research and judge fit before `create_records`.
 - ChatGPT connects to `https://app.ektie.io/mcp`. The plugin can read ad performance. It does not create a campaign or change ad spend.
 - Local images and PDFs use `prepare_media_upload`, a raw PUT, and `complete_media_upload`. `upload_media` is for a public URL, or an icon under 100 KB. Do not base64 a file into the tool call.
 - An image already in the chat goes to `upload_media` as `file` or `files`. ChatGPT fills `download_url` and `file_id`. Do not pass a `/mnt/data` path.

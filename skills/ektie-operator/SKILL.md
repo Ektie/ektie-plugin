@@ -1,6 +1,6 @@
 ---
 name: ektie-operator
-description: Work inside an Ektie go-to-market workspace through the Ektie MCP tools. Use whenever the human asks about their CRM (contacts, companies, deals, notes, tasks, lists), research or ICP fit, signals and intelligence, email, sequences, forms, social posts, ad performance, Creative Studio, or their hired AI team, or whenever tools like describe_workspace, search_records, create_records, send_email or list_ad_campaigns are available. Do not create ad campaigns or change ad spend.
+description: Work inside an Ektie go-to-market workspace through the Ektie MCP tools. Use whenever the human asks about their CRM (contacts, companies, deals, notes, tasks, lists), research or ICP fit, signals and intelligence, email, sequences, forms, social posts, ad performance, or their hired AI team, or whenever tools like describe_workspace, search_records, create_records, draft_email or list_ad_campaigns are available. Ads are read only here.
 ---
 
 # Ektie operator
@@ -15,7 +15,6 @@ Read this file first. Then open the reference for the area you are working in:
 | Sending email, replies, sequences, enrollment | [references/outreach.md](references/outreach.md) |
 | Social posts, media, forms | [references/content-and-forms.md](references/content-and-forms.md) |
 | Ad performance (read only; do not create a campaign or change spend) | [references/ads.md](references/ads.md) |
-| Creative Studio videos and ad images | [references/creative-studio.md](references/creative-studio.md) |
 | Every `denied` / `needs_approval` / error code and what to tell the human | [references/gates-and-errors.md](references/gates-and-errors.md) |
 
 ## The five rules
@@ -44,7 +43,7 @@ Read this file first. Then open the reference for the area you are working in:
 | Capture leads | `create_form`, `list_form_submissions` |
 | Post on social | `create_social_post`, `schedule_social_post`. A chat image goes to `upload_media` as `file` or `files` (the host fills `download_url`). A public image URL goes through `upload_media`. A local file the host can PUT goes through `prepare_media_upload`, a raw PUT, then `complete_media_upload` |
 | Read ad performance | `list_ad_campaigns`, `ad_performance`. Do not create, launch, pause, resume, or reprice a campaign. |
-| Ad images, videos | A new still: `create_studio_project` (`ad_image`). Leave it in Creative Studio. Do not attach it to an ad campaign. An image already in the chat goes to `upload_media` as `file` or `files` for a social post. Do not pass a `/mnt/data` path or base64. |
+| Images for a post | An image already in the chat goes to `upload_media` as `file` or `files`. Do not pass a `/mnt/data` path or base64. This plugin does not generate images, video or audio. |
 | Company facts and brand | Read with `get_ai_context`, `get_brand_kit`. The logo to place is `logo_files[].url` from `get_brand_kit` (a PNG, JPEG, or WebP). Download that URL. Do not redraw the wordmark, and do not ask the human to upload a logo when `logo_files` is present. Overwrite the kit with `ai_context`, `brand_kit` |
 
 If the tool you need is not in your tool list, the human's Ektie role or plan does not allow it. Say so; do not try to reach the same result another way.
@@ -64,6 +63,5 @@ If the tool you need is not in your tool list, the human's Ektie role or plan do
 - **Retry safely.** `create_records` and `draft_email` accept an `idempotency_key`: reuse the same key when you retry the same action after a timeout.
 - **Fit follows the record.** Changing a contact's company, industry, title, company size or location rescores fit on its own (`update_records` returns `fit_rescoring`). A fit a person set stands until the contact changes company.
 - **Ground what you record.** Research, signals and intelligence need real sources (URLs). Do not record guesses as facts; use a `*_hypothesis` intelligence category when it is a hypothesis.
-- **Prospecting is not here.** Ektie's MCP tools do not search for new leads. If the human wants new prospects, use another tool they have connected, then add the results with `create_records` (with a fit assessment).
-- **Background work.** Only Creative Studio generation runs in the background. Poll `get_studio_project` (or `agent_tool_job_status` with a `job_id`) a few times with a pause; do not loop rapidly.
+- **Prospecting.** `search_people` finds new candidates from Ektie's connected data providers and stores nothing. Research them and judge fit before adding them with `create_records`. Never scrape, and never look up personal contact details.
 - **Everything is on the record.** Every write appears on the record timeline as done by this person via MCP. Write notes and tasks the way a teammate would want to read them.

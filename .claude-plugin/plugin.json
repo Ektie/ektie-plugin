@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "ektie",
-  "description": "Finding customers is the hard part. Ektie runs your go-to-market work in one place: CRM, email and sequences, forms, social posts, and Creative Studio, with an AI team you can hire. Connect your assistant to work in Ektie directly, with the same checks your team works under. You can read ad performance. This plugin cannot create a campaign or change ad spend.",
+  "description": "Ektie runs your go-to-market work in one place: CRM, email and sequences, forms and social posts, with an AI team you can hire. Your assistant reads and changes your workspace: it creates, updates and deletes records, notes, tasks and lists, finds prospects and work emails, saves email drafts, builds sequences and enrolls contacts, creates forms, and schedules social posts, asking you before anything sends, publishes or deletes. Ads are read only. It does not generate images or video.",
   "version": "2.0.0",
   "author": {
     "name": "Ektie",
