@@ -126,7 +126,7 @@ Sign-in is OAuth: your client opens Ektie in the browser the first time it conne
 
 ## Documentation
 
-- [Connect your agent](https://ektie.com/docs/guides/connect-your-agent)
+- [Connect your assistant over MCP](https://ektie.com/mcp-access)
 - [Ektie](https://ektie.com)
 
 ## License

@@ -9,5 +9,9 @@
   },
   "homepage": "https://ektie.com",
   "privacyPolicyUrl": "https://ektie.com/privacy",
+  "documentationUrl": "https://ektie.com/mcp-access",
+  "supportUrl": "https://ektie.com/contact",
+  "repository": "https://github.com/Ektie/ektie-plugin",
+  "termsOfServiceUrl": "https://ektie.com/terms",
   "license": "MIT"
 }

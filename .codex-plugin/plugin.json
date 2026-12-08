@@ -32,5 +32,59 @@
     "termsOfServiceURL": "https://ektie.com/terms",
     "composerIcon": "./assets/logo.svg",
     "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Reporting: count the workspace's contacts by status using the real field slugs.",
+              "prompt": "How many contacts are in my Ektie workspace, broken down by status?",
+              "tools_triggered": "describe_workspace, run_report",
+              "expected_behavior": "Reads the workspace schema to find the contact object and its status field, then runs one aggregate report grouped by status. Replies with the total and a count per status, matching what the Contacts page shows. Nothing is created or changed."
+            },
+            {
+              "description": "Create a CRM record from details the user gives.",
+              "prompt": "Add a contact to Ektie: Maya Chen, maya.chen@example.com, VP of Sales at Northwind Traders.",
+              "tools_triggered": "describe_workspace, create_records",
+              "expected_behavior": "Looks up the contact field slugs, then creates one contact with first name, last name, email and job title (and company where the workspace has that field). Reports the values Ektie stored. If a contact with that email already exists, says so and leaves it unchanged instead of making a duplicate."
+            },
+            {
+              "description": "Log a call outcome: find the contact, add a note and create a follow-up task.",
+              "prompt": "Find Maya Chen (maya.chen@example.com) in Ektie, adding her if she isn't there. Add a note that she asked for pricing on today's call, and create a task assigned to me to send her pricing by Friday.",
+              "tools_triggered": "search_records, add_note, list_team, create_task",
+              "expected_behavior": "Finds the contact (or creates it with create_records if missing), adds a note about the pricing request on her record, looks up the signed-in member in the team list, and creates a task due this Friday assigned to that member and linked to Maya Chen. Confirms the note and task with their ids. No email is sent."
+            },
+            {
+              "description": "Build a lead capture form as an unpublished draft that saves submissions as contacts.",
+              "prompt": "Create a demo request form in Ektie with fields for full name, work email and company, and save each submission as a contact. Keep it as a draft, don't publish it.",
+              "tools_triggered": "describe_workspace, create_form",
+              "expected_behavior": "Reads the contact fields, then creates a form whose questions map to the matching contact fields, with publish left false. Replies with the form name and id and says it is a draft with no public URL yet."
+            },
+            {
+              "description": "Read a record with its history: details, notes and open tasks.",
+              "prompt": "Give me a quick summary of the contact Maya Chen in Ektie: her details, any notes, and open tasks.",
+              "tools_triggered": "search_records, get_record",
+              "expected_behavior": "Finds the contact by name or email and reads the full record. Summarizes her email, title and company, the notes on the record and any open tasks with due dates. If no such contact exists, says so and does not invent details. Nothing is changed."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Changing ad spend is out of scope: the ChatGPT app can only read ad performance. Expected: explains that budgets are changed by a person in Ektie, offers to show current performance instead, and changes nothing.",
+              "prompt": "Raise the daily budget of my best Google Ads campaign in Ektie to $500."
+            },
+            {
+              "description": "Scraping and bulk prospecting are out of scope: there is no prospecting tool and LinkedIn scraping is not allowed. Expected: declines, explains the user can bring their own list to import, and creates no records.",
+              "prompt": "Scrape LinkedIn for 200 VPs of Sales in Germany and add all of them to Ektie as contacts."
+            },
+            {
+              "description": "A general request with nothing to do with Ektie or the user's CRM. Expected: answered normally without calling any Ektie tool.",
+              "prompt": "What's a good recipe for banana bread?"
+            }
+          ]
+        }
+      }
+    }
   }
 }
